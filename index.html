@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+    url("https://images.unsplash.com/photo-1513151233558-d860c5398176");
+  background-size:cover;
+  background-position:center;
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.card{
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(8px);
+  padding:30px;
+  border-radius:22px;
+  width:90%;
+  max-width:420px;
+  text-align:center;
+  box-shadow:0 0 40px rgba(255,215,0,.45);
+  z-index:2;
+}
+
+h1{
+  color:gold;
+  font-size:2.5em;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px gold; }
+  to{ text-shadow:0 0 40px gold,0 0 80px gold; }
+}
+
+/* SWEET LINE */
+.greet{
+  margin-top:8px;
+  font-size:1em;
+  color:#ffe082;
+}
+
+.name{
+  font-size:1.4em;
+  margin:12px 0;
+  color:#ffeb3b;
+}
+
+.countdown{
+  display:flex;
+  justify-content:space-around;
+  margin:20px 0;
+}
+
+.time{
+  background:rgba(0,0,0,.45);
+  padding:10px;
+  border-radius:10px;
+  width:70px;
+}
+
+.time span{
+  font-size:1.4em;
+  color:gold;
+}
+
+/* BUTTONS */
+.btn{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:30px;
+  font-size:1em;
+  cursor:pointer;
+  margin-top:12px;
+}
+
+.name-btn{
+  background:#ffc107;
+  color:#000;
+}
+
+.share-btn{
+  background:#25D366;
+  color:#fff;
+}
+
+.btn:hover{ opacity:.9; }
+
+/* SPARKLES */
+.sparkle{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:gold;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  from{ transform:translateY(-10px); opacity:1; }
+  to{ transform:translateY(110vh); opacity:0; }
+}
+
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:1;
+}
+
+.music-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:gold;
+  color:#000;
+  padding:12px;
+  border-radius:50%;
+  cursor:pointer;
+  z-index:3;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card">
+  <h1> Happy New Year 2026 </h1>
+
+  <!-- SWEET GREETING LINE -->
+  <div class="greet">
+    May this year bring happiness, success, and beautiful moments to your life ✨
+  </div>
+
+  <div class="name" id="username">From: Dear Friend</div>
+
+  <div class="countdown">
+    <div class="time"><span id="d">00</span><br>Days</div>
+    <div class="time"><span id="h">00</span><br>Hrs</div>
+    <div class="time"><span id="m">00</span><br>Min</div>
+    <div class="time"><span id="s">00</span><br>Sec</div>
+  </div>
+
+  <!-- CUSTOM NAME BUTTON -->
+  <button class="btn name-btn" onclick="setName()">✍️ Enter Your Name</button>
+
+  <!-- WHATSAPP SHARE BUTTON -->
+  <button class="btn share-btn" onclick="share()">📲 Share on WhatsApp</button>
+</div>
+
+<div class="music-btn" onclick="toggleMusic()">🎵</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/12/30/audio_0cfc90f6cc.mp3">
+</audio>
+
+<script>
+/* NAME FROM URL */
+const params=new URLSearchParams(location.search);
+let userName=params.get("name")||"Dear Friend";
+document.getElementById("username").innerText="From: "+userName;
+
+/* SET NAME */
+function setName(){
+  const n=prompt("Enter your name:");
+  if(n){
+    userName=n;
+    document.getElementById("username").innerText="From: "+userName;
+  }
+}
+
+/* COUNTDOWN */
+const target=new Date("Jan 1, 2026 00:00:00").getTime();
+setInterval(()=>{
+  const now=new Date().getTime();
+  const diff=target-now;
+  d.innerText=Math.floor(diff/(1000*60*60*24));
+  h.innerText=Math.floor(diff/(1000*60*60)%24);
+  m.innerText=Math.floor(diff/(1000*60)%60);
+  s.innerText=Math.floor(diff/1000%60);
+},1000);
+
+/* SPARKLES */
+setInterval(()=>{
+  const sp=document.createElement("div");
+  sp.className="sparkle";
+  sp.style.left=Math.random()*100+"vw";
+  sp.style.animationDuration=2+Math.random()*3+"s";
+  document.body.appendChild(sp);
+  setTimeout(()=>sp.remove(),5000);
+},100);
+
+/* WHATSAPP SHARE */
+function share(){
+  const link=`${location.origin}${location.pathname}?name=${encodeURIComponent(userName)}`;
+  const msg=`🎆 Happy New Year 2026 🎆\n${userName} wishes you joy, success & happiness ✨\n${link}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`);
+}
+
+/* MUSIC */
+const music=document.getElementById("music");
+function toggleMusic(){
+  music.paused?music.play():music.pause();
+}
+
+/* SIMPLE FIREWORK EFFECT */
+const c=document.getElementById("fireworks");
+const ctx=c.getContext("2d");
+c.width=innerWidth;
+c.height=innerHeight;
+setInterval(()=>{
+  ctx.clearRect(0,0,c.width,c.height);
+  for(let i=0;i<60;i++){
+    ctx.beginPath();
+    ctx.arc(Math.random()*c.width,Math.random()*c.height/2,2,0,Math.PI*2);
+    ctx.fillStyle=`hsl(${Math.random()*360},100%,50%)`;
+    ctx.fill();
+  }
+},800);
+</script>
+
+</body>
+</html>
